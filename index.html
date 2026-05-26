@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tableau de bord Météo</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">
+      <img src="https://openweathermap.org/img/wn/02d@2x.png" alt="logo météo"/>
+      <span>Météo</span>
+    </div>
+    <nav class="nav-menu">
+      <a href="#" class="nav-item active" data-section="dashboard">
+        <i class="fa-solid fa-house"></i> Tableau de bord
+      </a>
+    </nav>
+    <div class="unit-toggle">
+      <button id="btn-celsius" class="active">°C</button>
+      <button id="btn-fahrenheit">°F</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- HEADER -->
+    <header class="top-bar">
+      <div class="city-header">
+        <i class="fa-solid fa-location-dot"></i>
+        <div>
+          <h1 id="city-name">--</h1>
+          <p id="current-datetime">--</p>
+        </div>
+        <button id="change-city-btn" title="Changer de ville"><i class="fa-solid fa-chevron-down"></i></button>
+      </div>
+      <div class="search-bar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="search-input" placeholder="Rechercher une ville..." />
+        <button id="search-btn"><i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+      <button class="fav-btn" id="fav-btn" title="Ajouter aux favoris">
+        <i class="fa-regular fa-star"></i>
+      </button>
+    </header>
+
+    <!-- CURRENT WEATHER CARD -->
+    <section class="current-weather-card">
+      <div class="current-left">
+        <img id="weather-icon" src="" alt="icône météo"/>
+        <div class="temp-info">
+          <span id="temperature" class="temp-value">--°C</span>
+          <p id="weather-desc" class="weather-desc">--</p>
+          <p id="feels-like" class="feels-like">Ressenti --°C</p>
+        </div>
+      </div>
+      <div class="current-details">
+        <div class="detail-item">
+          <i class="fa-solid fa-wind"></i>
+          <span>Vent</span>
+          <strong id="wind-speed">--</strong>
+        </div>
+        <div class="detail-item">
+          <i class="fa-solid fa-droplet"></i>
+          <span>Humidité</span>
+          <strong id="humidity">--</strong>
+        </div>
+        <div class="detail-item">
+          <i class="fa-regular fa-circle"></i>
+          <span>Pression</span>
+          <strong id="pressure">--</strong>
+        </div>
+        <div class="detail-item">
+          <i class="fa-regular fa-eye"></i>
+          <span>Visibilité</span>
+          <strong id="visibility">--</strong>
+        </div>
+        <div class="detail-item">
+          <i class="fa-regular fa-sun"></i>
+          <span>Indice UV</span>
+          <strong id="uv-index">--</strong>
+        </div>
+      </div>
+      <div class="city-image">
+        <img id="city-bg" src="" alt="ville"/>
+      </div>
+    </section>
+
+    <!-- 5-DAY FORECAST -->
+    <section class="forecast-section">
+      <h2>Prévisions sur 5 jours</h2>
+      <div class="forecast-grid" id="forecast-grid">
+        <!-- JS generated -->
+      </div>
+    </section>
+
+    <!-- BOTTOM ROW -->
+    <div class="bottom-row">
+      <!-- SUNRISE / SUNSET -->
+      <div class="sun-card">
+        <h3>Lever / Coucher du soleil</h3>
+        <div class="sun-info">
+          <div class="sun-item">
+            <i class="fa-solid fa-sun sunrise-icon"></i>
+            <span id="sunrise-time">--</span>
+            <small>Lever</small>
+          </div>
+          <div class="sun-arc">
+            <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" style="stop-color:#f59e0b"/>
+                  <stop offset="100%" style="stop-color:#f97316"/>
+                </linearGradient>
+              </defs>
+              <path d="M10,90 Q100,10 190,90" stroke="url(#arcGrad)" stroke-width="3" fill="none" stroke-dasharray="5,4"/>
+              <circle id="sun-position" cx="100" cy="10" r="8" fill="#f59e0b"/>
+            </svg>
+          </div>
+          <div class="sun-item">
+            <i class="fa-solid fa-moon sunset-icon"></i>
+            <span id="sunset-time">--</span>
+            <small>Coucher</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALERT CARD -->
+      <div class="alert-card">
+        <h3>Alerte météo</h3>
+        <div class="alert-content" id="alert-content">
+          <div class="alert-ok">
+            <i class="fa-solid fa-circle-check"></i>
+            <div>
+              <strong>Aucune alerte en cours</strong>
+              <p>Profitez de votre journée !</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- LOADER -->
+  <div id="loader" class="loader hidden">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- ERROR TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
